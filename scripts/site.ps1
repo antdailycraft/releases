@@ -23,8 +23,17 @@ function Get-SitePages($Root, $Index, [string]$PublishingApp = '', [string]$Publ
         $button = if ($download) { "<a class=`"download`" href=`"$(ConvertTo-Html $download)`">Windows 설치 파일 받기 <span aria-hidden=`"true`">↓</span></a>" } else { '<p>정식 설치 파일을 준비 중입니다.</p>' }
         $versions = @(Get-ChildItem (Join-Path $appRoot 'notes') -Filter '*.md' | Where-Object BaseName -Match '^\d+\.\d+\.\d+$' | ForEach-Object BaseName)
         if ($item.id -eq $PublishingApp -and $PublishingVersion -match '^\d+\.\d+\.\d+$') { $versions += $PublishingVersion }
-        $links = @($versions | Sort-Object {[version]$_} -Descending -Unique | ForEach-Object { "<li><a href=`"https://github.com/antdailycraft/releases/releases/tag/$($item.id)-v$_`">버전 $_ 릴리스 노트<span aria-hidden=`"true`">↗</span></a></li>" }) -join "`n"
+        $sortedVersions = @($versions | Sort-Object {[version]$_} -Descending -Unique)
+        $noteRows = @($sortedVersions | ForEach-Object {
+            $label = if ($item.id -eq 'memobin' -and [version]$_ -lt [version]'0.11.0') { '이전 버전(노트만)' } else { '정식 릴리스' }
+            "<li><a href=`"https://github.com/antdailycraft/releases/releases/tag/$($item.id)-v$_`">버전 $_ 릴리스 노트<span>$label</span></a></li>"
+        })
+        $links = ($noteRows | Select-Object -First 5) -join "`n"
+        if ($noteRows.Count -gt 5) { $links += '<li><a href="notes/">전체 릴리스 노트 보기<span aria-hidden="true">→</span></a></li>' }
         if (!$links) { $links = '<li>아직 공개 릴리스가 없습니다.</li>' }
+        $notesTemplate = Get-Content -Encoding UTF8 (Join-Path $Root 'templates/app/notes.html') -Raw
+        $allNotes = if ($noteRows.Count) { $noteRows -join "`n" } else { '<li>아직 공개 릴리스가 없습니다.</li>' }
+        $pages["$($item.id)/notes/index.html"] = $notesTemplate.Replace('{{APP_NAME}}',$name).Replace('{{NOTES}}',$allNotes)
         $guide = if (Test-Path (Join-Path $appRoot 'docs/agent-api.html')) { '<li><a href="docs/agent-api.html">에이전트 연결 안내<span aria-hidden="true">→</span></a></li>' } else { '' }
         $updateGuide = if ($item.id -eq 'memobin') { '설정 &gt; 일반에서 새 버전을 확인할 수 있습니다.' } else { '릴리스 노트에서 변경 사항과 설치 안내를 확인하세요.' }
         $html = Get-Content -Encoding UTF8 (Join-Path $Root 'templates/app/index.html') -Raw
