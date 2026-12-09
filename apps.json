@@ -3,14 +3,14 @@
                  {
                      "id":  "memobin",
                      "name":  "메모빈",
-                     "latestVersion":  "0.11.0",
+                     "latestVersion":  "0.11.1",
                      "platforms":  [
                                        "win32-x64"
                                    ],
                      "channels":  {
                                       "stable":  {
-                                                     "latestVersion":  "0.11.0",
-                                                     "releaseUrl":  "https://github.com/antdailycraft/releases/releases/tag/memobin-v0.11.0",
+                                                     "latestVersion":  "0.11.1",
+                                                     "releaseUrl":  "https://github.com/antdailycraft/releases/releases/tag/memobin-v0.11.1",
                                                      "feedUrl":  "https://blog.aidaon.com/releases/memobin/update/stable/win32/x64/RELEASES"
                                                  },
                                       "beta":  {
