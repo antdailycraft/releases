@@ -52,8 +52,8 @@ if ($feed.Count -eq 0) { throw 'RELEASES is empty.' }
 $installers = @(Get-ChildItem -LiteralPath $releaseFile.DirectoryName -File -Filter '*.exe')
 if ($installers.Count -eq 0) { throw 'No Windows installer beside RELEASES.' }
 $assets += $installers.FullName
-$notesText = if ($Notes) { Get-Content -Encoding UTF8 -LiteralPath (Resolve-Path -LiteralPath $Notes).Path -Raw } else { "메모빈 $Version 릴리스입니다." }
-$note = "![메모빈](../assets/memobin-welcome.png)`n`n# $($config.name) $Version`n`n채널: $Channel`n`n$notesText"
+$notesText = if ($Notes) { Get-Content -Encoding UTF8 -LiteralPath (Resolve-Path -LiteralPath $Notes).Path -Raw } else { "$($config.name) $Version 릴리스입니다." }
+$note = "![$($config.name)](../$($config.icon))`n`n# $($config.name) $Version`n`n채널: $Channel`n`n$notesText"
 $feedRelative = "$App/update/$Channel/win32/x64/RELEASES"
 $noteRelative = "$App/notes/$Version.md"
 $originalIndex = Get-Content -Encoding UTF8 (Join-Path $root 'apps.json') -Raw
