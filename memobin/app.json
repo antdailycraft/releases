@@ -1,6 +1,7 @@
 {
   "id": "memobin",
   "name": "메모빈",
+  "description": "모든 건 만료된다, 중요한 것만 고정하라.",
   "icon": "assets/memobin-welcome.png",
   "channels": [
     "stable",

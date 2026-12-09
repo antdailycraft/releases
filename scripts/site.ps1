@@ -10,7 +10,8 @@ function Get-SitePages($Root, $Index, [string]$PublishingApp = '', [string]$Publ
         $name = ConvertTo-Html $config.name
         $id = ConvertTo-Html $item.id
         $icon = ConvertTo-Html $config.icon
-        $rows += "<article class=`"app-row`"><img src=`"$id/$icon`" alt=`"$name 캐릭터`" width=`"96`" height=`"96`"><div><h2>$name</h2><p>Windows x64 · 정식 버전 $(ConvertTo-Html $version)</p></div><a class=`"app-link`" href=`"$id/`">다운로드 및 안내 →</a></article>"
+        $description = if ($config.PSObject.Properties['description'] -and $config.description) { [string]$config.description } else { "$($config.name) 정식 설치 파일과 변경 사항을 확인하세요." }
+        $rows += "<article class=`"app-row`"><img src=`"$id/$icon`" alt=`"$name 캐릭터`" width=`"96`" height=`"96`"><div><h2>$name</h2><p>$(ConvertTo-Html $description)</p><p>Windows x64 · 정식 버전 $(ConvertTo-Html $version)</p></div><a class=`"app-link`" href=`"$id/`">다운로드 및 안내 →</a></article>"
         $download = if ($item.id -eq $PublishingApp -and $DownloadUrl) { $DownloadUrl } elseif ($version) {
             # Read actual GitHub asset names; GitHub normalizes spaces in uploaded names.
             $json = & gh release view "$($item.id)-v$version" --repo antdailycraft/releases --json assets
@@ -25,7 +26,6 @@ function Get-SitePages($Root, $Index, [string]$PublishingApp = '', [string]$Publ
         $links = @($versions | Sort-Object {[version]$_} -Descending -Unique | ForEach-Object { "<li><a href=`"https://github.com/antdailycraft/releases/releases/tag/$($item.id)-v$_`">버전 $_ 릴리스 노트<span aria-hidden=`"true`">↗</span></a></li>" }) -join "`n"
         if (!$links) { $links = '<li>아직 공개 릴리스가 없습니다.</li>' }
         $guide = if (Test-Path (Join-Path $appRoot 'docs/agent-api.html')) { '<li><a href="docs/agent-api.html">에이전트 연결 안내<span aria-hidden="true">→</span></a></li>' } else { '' }
-        $description = if ($item.id -eq 'memobin') { '일상의 메모를 간편하게 기록하고 정리하세요.' } else { "$($config.name) 정식 설치 파일과 변경 사항을 확인하세요." }
         $updateGuide = if ($item.id -eq 'memobin') { '설정 &gt; 일반에서 새 버전을 확인할 수 있습니다.' } else { '릴리스 노트에서 변경 사항과 설치 안내를 확인하세요.' }
         $html = Get-Content -Encoding UTF8 (Join-Path $Root 'templates/app/index.html') -Raw
         $html = $html.Replace('{{APP_NAME}}',$name).Replace('{{VERSION}}',(ConvertTo-Html $version)).Replace('{{ICON}}',$icon).Replace('{{DOWNLOAD}}',$button).Replace('{{NOTES}}',$links).Replace('{{GUIDE}}',$guide).Replace('{{DESCRIPTION}}',(ConvertTo-Html $description)).Replace('{{UPDATE_GUIDE}}',$updateGuide)
