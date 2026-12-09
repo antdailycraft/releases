@@ -1,0 +1,12 @@
+{
+  "id": "replace-app-id",
+  "name": "새 앱 이름",
+  "icon": "assets/character.png",
+  "channels": [
+    "stable",
+    "beta"
+  ],
+  "platforms": [
+    "win32-x64"
+  ]
+}

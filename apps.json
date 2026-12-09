@@ -1,0 +1,24 @@
+{
+  "apps": [
+    {
+      "id": "memobin",
+      "name": "메모빈",
+      "latestVersion": null,
+      "platforms": [
+        "win32-x64"
+      ],
+      "channels": {
+        "stable": {
+          "latestVersion": null,
+          "releaseUrl": null,
+          "feedUrl": "https://blog.aidaon.com/releases/memobin/update/stable/win32/x64/RELEASES"
+        },
+        "beta": {
+          "latestVersion": null,
+          "releaseUrl": null,
+          "feedUrl": "https://blog.aidaon.com/releases/memobin/update/beta/win32/x64/RELEASES"
+        }
+      }
+    }
+  ]
+}

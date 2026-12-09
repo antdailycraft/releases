@@ -1,0 +1,12 @@
+{
+  "id": "memobin",
+  "name": "메모빈",
+  "icon": "assets/memobin-welcome.png",
+  "channels": [
+    "stable",
+    "beta"
+  ],
+  "platforms": [
+    "win32-x64"
+  ]
+}
