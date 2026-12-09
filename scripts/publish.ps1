@@ -24,6 +24,7 @@ if (($Channel -eq 'stable' -and $Version.Contains('-')) -or ($Channel -eq 'beta'
     throw 'Stable requires x.y.z; beta requires x.y.z-beta[.n].'
 }
 $root = Split-Path $PSScriptRoot -Parent
+. (Join-Path $PSScriptRoot 'site.ps1')
 $appDir = Join-Path $root $App
 if (!(Test-Path (Join-Path $appDir 'app.json'))) { throw "Unknown app: $App" }
 $config = Get-Content -Encoding UTF8 (Join-Path $appDir 'app.json') -Raw | ConvertFrom-Json
@@ -63,11 +64,18 @@ if ($entry.Count -ne 1) { throw 'apps.json must contain exactly one matching app
 $entry[0].channels.$Channel.latestVersion = $Version
 $entry[0].channels.$Channel.releaseUrl = "https://github.com/$repository/releases/tag/$tag"
 if ($Channel -eq 'stable') { $entry[0].latestVersion = $Version }
+$pages = @{}
+if ($Channel -eq 'stable') {
+    $setupNames = @($installers | Where-Object Name -Match '(?i)setup\.exe$')
+    if ($setupNames.Count -ne 1) { throw 'Expected exactly one Setup.exe installer.' }
+    $setupAssetName = $setupNames[0].Name -replace '\s', '.'
+    $pages = Get-SitePages $root $index $App $Version "$assetBase/$([Uri]::EscapeDataString($setupAssetName))"
+}
 if ($DryRun) {
     Write-Output "DRY RUN: gh release create $tag --repo $repository (prerelease=$($Channel -eq 'beta'))"
     Write-Output "Assets: $($assets -join ', ')"
     Write-Output "Feed: $feedRelative`n$($feed -join "`n")"
-    Write-Output "Would update apps.json and $noteRelative, commit and push main. No files or remote state changed."
+    Write-Output "Would update apps.json, $noteRelative and pages: $($pages.Keys -join ", "); commit and push main. No files or remote state changed."
     return
 }
 Push-Location $root
@@ -91,7 +99,8 @@ try {
     Write-Utf8 (Join-Path $root $feedRelative) ($feed -join "`n")
     Write-Utf8 (Join-Path $root $noteRelative) $note
     Write-Utf8 (Join-Path $root 'apps.json') ($index | ConvertTo-Json -Depth 10)
-    Invoke-Checked 'git' @('add', '--', $feedRelative, $noteRelative, 'apps.json')
+    foreach ($relative in $pages.Keys) { Write-Utf8 (Join-Path $root $relative) $pages[$relative] }
+    Invoke-Checked 'git' (@('add', '--', $feedRelative, $noteRelative, 'apps.json') + @($pages.Keys))
     Invoke-Checked 'git' @('commit', '-m', "Release $App $Version ($Channel)")
     Invoke-Checked 'git' @('push', 'origin', 'main')
 } finally { Pop-Location }
