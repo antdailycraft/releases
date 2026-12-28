@@ -6,7 +6,7 @@
 
 ## 설치 방법
 
-1. [릴리스 목록](https://github.com/antdailycraft/releases/releases)에서 `memobin-v`로 시작하는 버전을 선택하세요. 아직 공개 릴리스는 없습니다.
+1. [릴리스 목록](https://github.com/antdailycraft/releases/releases)에서 `memobin-v`로 시작하는 버전을 선택하세요. 최신 정식 버전은 [0.11.4 설치 파일](https://github.com/antdailycraft/releases/releases/download/memobin-v0.11.4/MemoBin-0.11.4.Setup.exe)입니다 (2026-12-28).
 2. Windows x64 설치 파일(`.exe`)을 내려받아 실행하세요. `.nupkg`는 자동 업데이트용 파일입니다.
 3. 일반 사용자는 stable 버전, 테스트 참여자는 `Pre-release`로 표시된 beta 버전을 선택하세요.
 

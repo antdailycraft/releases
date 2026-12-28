@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | 메모빈 | [메모빈 안내](memobin/README.md) | [GitHub 릴리스](https://github.com/antdailycraft/releases/releases) |
 
-아직 공개된 버전이 없습니다. 정식 버전은 stable, 테스트 버전은 beta 채널로 제공합니다. 알파는 Google Drive 전용이며 이 허브에 게시하지 않습니다.
+메모빈 최신 정식 버전은 [0.11.4](https://github.com/antdailycraft/releases/releases/tag/memobin-v0.11.4)입니다 (2026-12-28). 정식 버전은 stable, 테스트 버전은 beta 채널로 제공합니다. 알파는 Google Drive 전용이며 이 허브에 게시하지 않습니다.
 
 전체 앱 목록: [apps.json](apps.json). 새 앱 추가: [templates/app](templates/app/README.md).
 
